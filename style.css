@@ -1,11 +1,11 @@
 :root {
-    --bg-color: #f0f8ff;
-    --primary-color: #3b4cca; /* Pokemon Blue */
-    --secondary-color: #ffde00; /* Pokemon Yellow */
-    --tile-bg: #fdfdfd;
-    --tile-border: #dcdcdc;
-    --tile-shadow-1: #e0e0e0;
-    --tile-shadow-2: #c0c0c0;
+    --bg-color: #ffffff;
+    --primary-color: #e3350d; /* Pokeball Red */
+    --secondary-color: #222224; /* Dark gray */
+    --tile-bg: #ffffff;
+    --tile-border: #ffcccc;
+    --tile-shadow-1: #ffb3b3;
+    --tile-shadow-2: #ff9999;
 }
 
 body {
@@ -13,7 +13,7 @@ body {
     padding: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: var(--bg-color);
-    background-image: radial-gradient(circle at center, #ffffff 0%, #f0f8ff 100%);
+    background-image: repeating-linear-gradient(45deg, #ffffff, #ffffff 20px, #fff5f5 20px, #fff5f5 40px);
     color: #333;
     display: flex;
     flex-direction: column;
@@ -25,33 +25,38 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 30px;
-    padding: 20px;
-    background-color: rgba(255, 255, 255, 0.8);
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px;
+    background-color: var(--primary-color);
+    box-shadow: 0 4px 15px rgba(227, 53, 13, 0.4);
     z-index: 100;
+    border-bottom: 5px solid var(--secondary-color);
 }
 
 .stat {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     font-weight: bold;
-    color: var(--primary-color);
+    color: white;
+    background-color: rgba(0,0,0,0.15);
+    padding: 5px 15px;
+    border-radius: 15px;
 }
 
 button {
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    padding: 10px 20px;
+    background-color: white;
+    color: var(--primary-color);
+    border: 2px solid var(--secondary-color);
+    padding: 8px 16px;
     border-radius: 20px;
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: bold;
     cursor: pointer;
     transition: transform 0.1s, background-color 0.2s;
 }
 
 button:hover {
-    background-color: #2a3a9c;
+    background-color: #f0f0f0;
     transform: scale(1.05);
 }
 
@@ -65,13 +70,14 @@ button:active {
     justify-content: center;
     align-items: center;
     position: relative;
-    padding: 20px;
-    overflow: auto;
+    padding: 10px;
+    overflow: hidden; /* Hide overflow so JavaScript scaling handles fitting perfectly */
 }
 
 .board {
     position: relative;
-    /* Dimensions will be set via JS based on layout */
+    transform-origin: center center;
+    transition: transform 0.3s ease-out;
 }
 
 .tile {
@@ -79,7 +85,7 @@ button:active {
     width: 60px;
     height: 80px;
     background-color: var(--tile-bg);
-    border: 1px solid var(--tile-border);
+    border: 2px solid var(--tile-border);
     border-radius: 8px;
     box-shadow: 2px 2px 0px var(--tile-shadow-1), 4px 4px 0px var(--tile-shadow-2);
     display: flex;
@@ -87,11 +93,12 @@ button:active {
     align-items: center;
     transition: transform 0.2s, box-shadow 0.2s, filter 0.2s, opacity 0.3s;
     user-select: none;
+    box-sizing: border-box;
 }
 
 .tile img {
-    width: 80%;
-    height: 80%;
+    width: 85%;
+    height: 85%;
     object-fit: contain;
     pointer-events: none;
 }
@@ -122,18 +129,19 @@ button:active {
 /* Match animation */
 .tile.matched {
     opacity: 0;
-    transform: scale(1.2);
+    transform: scale(1.3) rotate(15deg);
     pointer-events: none;
 }
 
 /* Particle effect styles */
 .particle {
     position: absolute;
-    width: 10px;
-    height: 10px;
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
     pointer-events: none;
     animation: particle-anim 0.6s ease-out forwards;
+    z-index: 1000;
 }
 
 @keyframes particle-anim {
@@ -144,11 +152,11 @@ button:active {
 .modal {
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
-    background-color: rgba(0,0,0,0.5);
+    background-color: rgba(0,0,0,0.6);
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 1000;
+    z-index: 2000;
     opacity: 1;
     transition: opacity 0.3s;
 }
@@ -163,7 +171,8 @@ button:active {
     padding: 40px;
     border-radius: 16px;
     text-align: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    border: 5px solid var(--primary-color);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     transform: scale(1);
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
@@ -188,31 +197,18 @@ button:active {
     bottom: 30px;
     left: 50%;
     transform: translateX(-50%);
-    background-color: rgba(0, 0, 0, 0.8);
+    background-color: var(--secondary-color);
     color: white;
     padding: 15px 30px;
     border-radius: 30px;
     font-weight: bold;
-    z-index: 2000;
+    z-index: 2500;
     transition: opacity 0.5s, transform 0.5s;
     pointer-events: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
 }
 
 .toast.hidden {
     opacity: 0;
     transform: translate(-50%, 20px);
-}
-
-/* Responsive adjustments */
-@media (max-width: 600px) {
-    .board {
-        transform: scale(0.6);
-        transform-origin: center top;
-    }
-}
-@media (max-width: 400px) {
-    .board {
-        transform: scale(0.45);
-        transform-origin: center top;
-    }
 }

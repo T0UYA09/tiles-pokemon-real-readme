@@ -201,8 +201,30 @@ function renderBoard() {
     });
 
     updatePlayability();
+    resizeBoard();
     setTimeout(checkAndShuffleIfNeeded, 500); // Check initial state
 }
+
+function resizeBoard() {
+    const container = document.querySelector('.game-container');
+    if (!container || !boardEl.style.width) return;
+    
+    // We add some padding so it doesn't touch the exact edges
+    const containerW = container.clientWidth - 20;
+    const containerH = container.clientHeight - 20;
+    const boardW = parseInt(boardEl.style.width);
+    const boardH = parseInt(boardEl.style.height);
+    
+    const scale = Math.min(
+        containerW / boardW,
+        containerH / boardH,
+        1.3 // Max scale limit
+    );
+    
+    boardEl.style.transform = `scale(${scale})`;
+}
+
+window.addEventListener('resize', resizeBoard);
 
 function updatePlayability() {
     activeTiles.forEach(tile => {
